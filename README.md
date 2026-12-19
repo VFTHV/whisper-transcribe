@@ -7,7 +7,7 @@ Voice-to-text transcription app built with React, Vite, Material UI, and OpenAI 
 - React 19 + TypeScript + Vite
 - Material UI (Exo 2)
 - Netlify Functions (`health`, `transcribe`)
-- OpenAI Whisper / GPT-4o transcribe models
+- OpenAI Whisper / GPT Transcribe models
 - Google Analytics 4 (Firebase)
 
 ## Commands

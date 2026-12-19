@@ -144,12 +144,7 @@ export const handler: Handler = async (
       type: "audio/webm",
     });
 
-    const allowedModels = [
-      "whisper-1",
-      "gpt-4o-transcribe",
-      "gpt-4o-mini-transcribe",
-      "gpt-4o-transcribe-diarize",
-    ];
+    const allowedModels = ["whisper-1", "gpt-transcribe"];
     const transcriptionModel =
       model && allowedModels.includes(model) ? model : "whisper-1";
 
@@ -157,14 +152,12 @@ export const handler: Handler = async (
       "React TypeScript JavaScript. Reselect, async-selector-kit, Express. Code snippets, fn names, var names, programming terms. Sound like 'cloud' → Claude.";
     const transcriptionPrompt = prompt ? prompt : DEFAULT_PROMPT;
 
-    // Send to OpenAI Whisper API (diarize model does not support prompt)
+    // Send to OpenAI transcription API
     const createOptions = {
       file: audioFile,
       model: transcriptionModel,
       response_format: "json" as const,
-      ...(transcriptionModel !== "gpt-4o-transcribe-diarize" && {
-        prompt: transcriptionPrompt,
-      }),
+      prompt: transcriptionPrompt,
     };
     const transcription = await openai.audio.transcriptions.create(
       createOptions
