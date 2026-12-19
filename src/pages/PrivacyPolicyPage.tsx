@@ -5,7 +5,7 @@ const PrivacyPolicyPage = () => (
   <LegalPageLayout title="Privacy Policy">
     <Typography variant="body1">
       Whisper Transcribe is a browser-based tool for recording or uploading
-      audio and turning it into text using OpenAI&apos;s Whisper and GPT-4o
+      audio and turning it into text using OpenAI&apos;s Whisper and GPT Transcribe
       transcription models, using your own OpenAI API key.
     </Typography>
 
